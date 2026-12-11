@@ -1,7 +1,7 @@
 from __future__ import annotations
 import argparse, json, re
 from pathlib import Path
-VAR = re.compile(r"{{\\s*([a-zA-Z_][a-zA-Z0-9_]*)\\s*}}")
+VAR = re.compile(r"{{\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*}}")
 def variables(template: str) -> list[str]:
     return sorted(set(VAR.findall(template)))
 def render(template: str, values: dict[str, str]) -> str:
@@ -15,7 +15,7 @@ def save_prompt(name: str, template: str, registry: Path) -> None:
     data = json.loads(registry.read_text()) if registry.exists() else {}
     versions = data.setdefault(name, [])
     versions.append({"version": len(versions)+1, "template": template})
-    registry.write_text(json.dumps(data, indent=2) + "\\n")
+    registry.write_text(json.dumps(data, indent=2) + "\n")
 def main() -> None:
     p=argparse.ArgumentParser(description="Manage prompt templates locally")
     sub=p.add_subparsers(dest="cmd", required=True)
