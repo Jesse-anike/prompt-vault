@@ -1,0 +1,3 @@
+Hello {{customer_name}},
+
+Thanks for contacting us about {{issue}}. I will review the details and share the next step.
